@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A behind-the-scenes look at planning, filming, and editing a wedding film.">
+    <title>Behind the Scenes of a Wedding Film | Kayla Jense</title>
+    <link rel="stylesheet" href="fromscratch.css">
+    <script defer src="https://public.tableau.com/javascripts/api/viz_v1.js"></script>
+</head>
+<body id="top">
+    <div class="page">
+        <header>
+            <nav class="site-nav" aria-label="Site navigation">
+                <a class="brand" href="index.html">Kayla Jense</a>
+                <div class="nav-links">
+                    <a href="index.html">Résumé</a>
+                    <a href="webapp.html">Play Perfect Shot</a>
+                </div>
+            </nav>
+
+            <div class="hero">
+                <div class="hero-copy">
+                    <h1>Behind the Scenes of a Wedding Film</h1>
+                    <p>From planning for the ceremony to editing the final cut, these are the steps that help me turn a wedding day into a film.</p>
+                    <nav class="section-links" aria-label="On this page">
+                        <a href="#workflow">Workflow</a>
+                        <a href="#video">Video</a>
+                        <a href="#tableau">Wedding Trends</a>
+                    </nav>
+                </div>
+                <figure class="hero-photo">
+                    <img src="assets/img/wedding-film-still.png" width="2842" height="1492" alt="A bride and groom embrace outside as the bride’s veil lifts in the wind">
+                    <figcaption>Films by Kayla</figcaption>
+                </figure>
+            </div>
+        </header>
+
+        <main class="content">
+            <section id="workflow" class="panel" aria-labelledby="workflow-heading">
+                <h2 id="workflow-heading">From shot list to final cut</h2>
+                <ol class="workflow">
+                    <li>
+                        <h3>Before the wedding</h3>
+                        <ul>
+                            <li>Check the timeline with the couple and ask which moments matter most to them.</li>
+                            <li>Pack charged batteries, spare memory cards, and a backup audio recorder.</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <h3>On the wedding day</h3>
+                        <ul>
+                            <li>Test the microphones before the ceremony and check audio again before the speeches.</li>
+                            <li>Film wide shots of the venue, close-ups of the details, and candid reactions.</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <h3>In the edit</h3>
+                        <ul>
+                            <li>Back up the footage and sync the camera clips with the separately recorded audio.</li>
+                            <li>Build the story around vows, speeches, and reactions, then check color and sound before exporting.</li>
+                        </ul>
+                    </li>
+                </ol>
+            </section>
+
+            <section id="video" class="panel" aria-labelledby="video-heading">
+                <h2 id="video-heading">Watch a wedding shoot</h2>
+                <p>See how a solo filmmaker covers a wedding day.</p>
+                <div class="video-frame">
+                    <iframe src="https://www.youtube.com/embed/Z0BmUnz5F_M"
+                        title="Wedding Filmmaking Behind the Scenes: How to Solo Shoot a Wedding Video"
+                        loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen></iframe>
+                </div>
+                <p class="source-link"><a href="https://www.youtube.com/watch?v=Z0BmUnz5F_M">Watch on YouTube</a></p>
+            </section>
+
+            <section id="tableau" class="panel" aria-labelledby="tableau-heading">
+                <h2 id="tableau-heading">Wedding Trends</h2>
+                <p>Jade Corley’s interactive dashboard, <cite>The Tapestry of Love</cite>, looks at wedding costs, vendors, and celebrations. Choose <strong>U.S. Weddings</strong> or <strong>Global Weddings</strong> to compare trends, or try <strong>Your Wedding Budget</strong> to see how vendor choices affect spending.</p>
+                <div class="viz-frame">
+                    <div class="tableauPlaceholder viz-canvas">
+                        <object class="tableauViz" aria-label="The Tapestry of Love, an interactive wedding trends and budget dashboard by Jade Corley" style="display: none; width: 1600px; height: 960px;">
+                            <param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F">
+                            <param name="embed_code_version" value="3">
+                            <param name="site_root" value="">
+                            <param name="name" value="TheTapestryofLove/Title">
+                            <param name="tabs" value="no">
+                            <param name="toolbar" value="yes">
+                            <param name="display_spinner" value="yes">
+                            <param name="language" value="en-US">
+                        </object>
+                    </div>
+                </div>
+                <p class="source-link"><a href="https://public.tableau.com/app/profile/jade.corley/viz/TheTapestryofLove/Title">Open The Tapestry of Love on Tableau Public</a></p>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <a href="index.html">Back to the professional homepage</a>
+            <a href="#top">Back to top</a>
+        </footer>
+    </div>
+    <script>
+        const vizFrame = document.querySelector(".viz-frame");
+        const vizCanvas = vizFrame.querySelector(".viz-canvas");
+        const dashboard = vizCanvas.querySelector(".tableauViz");
+        const dashboardWidth = Number.parseFloat(dashboard.style.width);
+        const dashboardHeight = Number.parseFloat(dashboard.style.height);
+
+        vizCanvas.style.width = dashboard.style.width;
+        vizCanvas.style.height = dashboard.style.height;
+
+        function fitDashboard() {
+            const scale = Math.min(1, vizFrame.clientWidth / dashboardWidth);
+            vizCanvas.style.transform = `scale(${scale})`;
+            vizFrame.style.height = `${Math.ceil(dashboardHeight * scale)}px`;
+        }
+
+        fitDashboard();
+        new ResizeObserver(fitDashboard).observe(vizFrame);
+    </script>
+</body>
+</html>
